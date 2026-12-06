@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090608">
+<title>DARK NIGHT</title>
+<style>
+:root{--bg:#090608;--panel:#171014;--red:#a51d35;--red2:#e13b55;--gold:#c9a56a;--ink:#f6e9e6;--muted:#b9a8aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#32111c 0,#10090d 42%,#070608 100%);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #8d3448;background:linear-gradient(135deg,#9c1833,#4d0d20);color:white;padding:13px 20px;border-radius:8px;letter-spacing:.06em}button:disabled{opacity:.35;cursor:not-allowed}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 60px}.brand{text-align:center;margin:22px 0 28px}.brand small{letter-spacing:.42em;color:var(--gold)}h1{font-size:clamp(2.8rem,10vw,5.5rem);letter-spacing:.12em;margin:8px 0;color:#f6dfe2;text-shadow:0 0 28px #a51d3577}h2{color:#f3c7ce;letter-spacing:.08em}.panel{background:#160f13eF;border:1px solid #673041;border-radius:16px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 60px #0009;margin:18px 0}.center{text-align:center}.muted{color:var(--muted);line-height:1.6}.warning{border-color:#a51d35}.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}.hidden{display:none!important}.rule{border-left:3px solid var(--red);padding:8px 14px;margin:12px 0;background:#ffffff08}.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}input{width:100%;padding:12px;border-radius:7px;border:1px solid #704052;background:#0d090c;color:white;margin-top:7px}.seal{color:#e35b6d;font-size:2rem}.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:22px}.card{min-height:205px;border:1px solid #a34a5e;border-radius:12px;background:linear-gradient(145deg,#35111e,#100b10 65%);padding:15px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 8px 24px #0008}.card .back{font-size:1.25rem;letter-spacing:.1em;color:#e9c9ce}.card .symbol{font-size:2rem;color:var(--gold)}.card button{padding:9px 10px}.tag{font: bold .75rem Arial,sans-serif;letter-spacing:.18em;color:var(--gold)}.challenge{font-size:1.15rem;line-height:1.5;margin:18px 0}.status{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:var(--muted);font: .85rem Arial,sans-serif}.status span{padding:7px 10px;border:1px solid #57303c;border-radius:20px}.footer{text-align:center;color:#8f7e82;font:12px Arial,sans-serif;margin-top:35px}.modal{position:fixed;inset:0;background:#000d;display:grid;place-items:center;padding:18px;z-index:5}.modal .panel{max-width:560px;width:100%;margin:0}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.secondary{background:#211820;border-color:#72505a}.fine{font:12px Arial,sans-serif;color:#aa989d;line-height:1.5}
+@media(max-width:600px){.signature-grid{grid-template-columns:1fr}.card{min-height:180px}.wrap{padding:12px 12px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><small>A PRIVATE GAME FOR TWO</small><h1>DARK NIGHT</h1><div class="muted">Seven cards. Two players. Your rules, your boundaries.</div></header>
+
+<section id="welcome" class="panel warning center">
+  <div class="tag">BEFORE YOU ENTER</div><h2>Are you ready for DARK NIGHT?</h2>
+  <p class="muted">A private evening of bold dares, playful tension, honest answers and shared surprises. Only continue if both of you genuinely want to play.</p>
+  <p class="fine">The drama is part of the game. Either person can pause, skip, or stop at any time. No dare, penalty or promise overrides consent.</p>
+  <div class="choices"><button onclick="enterGame('Yes Master')">YES MASTER</button><button onclick="enterGame('Yes Daddy')">YES DADDY</button></div>
+</section>
+
+<section id="contract" class="panel hidden">
+  <div class="center"><div class="tag">THE DARK NIGHT CONTRACT</div><h2>An Agreement Between Two Consenting Troublemakers</h2><div class="seal">✦</div></div>
+  <p class="muted">We choose to play this game together, with curiosity, honesty, humour and respect. This is a playful agreement, not a legal document.</p>
+  <div class="rule"><b>20 HONESTY</b><br><span class="muted">Secrets, fantasies, preferences and confessions. Share only what feels right.</span></div>
+  <div class="rule"><b>40 HOT</b><br><span class="muted">Sensual teasing, flirting, kisses, massages, dances and playful performances.</span></div>
+  <div class="rule"><b>40 SPICY</b><br><span class="muted">Bolder adult challenges, adventurous intimacy, roleplay, sensory play and outfit reveals.</span></div>
+  <div class="rule"><b>THE HOUSE RULES</b><br><span class="muted">Either person may pause, pass or stop at any moment, without penalty. A sip penalty is optional and applies only to a mutually agreed playful pass—not to withdrawing consent. Use water or a non-alcoholic drink instead of alcohol. No photos or videos are shared without both people's explicit permission. Confessions and game moments stay private and are never used against each other later.</span></div>
+  <div class="signature-grid"><label>Partner one<input id="sig1" placeholder="Type your name"></label><label>Partner two<input id="sig2" placeholder="Type your name"></label></div>
+  <p class="fine">By signing, both players confirm they are adults and freely choose to participate. You can change your mind at any time.</p>
+  <div class="choices"><button onclick="startGame()">WE AGREE — DEAL THE CARDS</button></div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="panel center"><div class="tag">THE DECK IS SHUFFLED</div><h2>Your Seven Cards</h2><p class="muted">Exactly 3 HOT · 3 SPICY · 1 HONESTY. The label on each back is a decoy. Select a card to reveal its real category and challenge.</p>
+    <div class="status"><span id="remaining">100 cards remaining</span><span id="round">Round 1</span><span id="selected">0 / 7 revealed</span></div>
+    <div id="deck" class="deck"></div>
+    <div class="choices"><button id="again" class="hidden" onclick="deal()">DEAL AGAIN</button><button class="secondary" onclick="pauseGame()">PAUSE / EXIT</button></div>
+  </div>
+  <p class="fine center">Agree on boundaries before each challenge. A card is an invitation, never an obligation. If either player is uncomfortable, stop or choose another activity together.</p>
+</section>
+<div class="footer">DARK NIGHT · PRIVATE PLAY · CONSENT ALWAYS COMES FIRST</div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="panel center"><div class="tag" id="modalCat"></div><h2 id="modalTitle"></h2><div class="challenge" id="modalText"></div><p class="fine">Only continue if both partners are comfortable. You may pass, pause or stop without penalty.</p><div class="actions"><button onclick="closeModal()">GOT IT</button><button class="secondary" onclick="pauseGame()">PAUSE</button></div></div></div>
+
+<script>
+const honesty = [
+["Hidden Fantasy","Reveal one fantasy you have never told your partner. Share only what feels comfortable."],
+["First Attraction","What first made you physically attracted to your partner?"],
+["Secret Desire","What would you like your partner to initiate more often?"],
+["The Outfit","Which outfit makes your partner especially irresistible to you?"],
+["Naughty Thought","Share a cheeky recent thought you had about your partner."],
+["The Weakness","What does your partner do that makes you lose your composure?"],
+["Private Adventure","Name one adventurous experience you would like to try together."],
+["Favourite Touch","Describe your favourite kind of affectionate touch."],
+["Role Reversal","Which playful role would you like to try together?"],
+["Secret Signal","Invent a discreet signal that means you would welcome affection."],
+["The Confession","When did you want to make a move but held back?"],
+["The Memory","Name an intimate memory you would love to recreate."],
+["The Compliment","Which physical feature of yours would you like your partner to notice more?"],
+["The Curiosity","What is something new you are curious to explore together?"],
+["The First Move","Would you like your partner to initiate more often? How?"],
+["The Blush","What could your partner whisper to make you blush?"],
+["No Restrictions","Describe your ideal private evening together."],
+["One Request","Make one respectful request for tonight."],
+["The Surprise","What unexpected gesture would you love from your partner?"],
+["Future Fantasy","Name one experience you hope to share in the future."]
+];
+const hot = [
+["The 60-Second Kiss","Share a slow, uninterrupted kiss for one full minute, if both want to."],
+["The Seductive Dance","Give your partner a one-minute seductive dance."],
+["Full Attention","Give your partner a three-minute massage, using only agreed areas."],
+["First Kiss Reloaded","Recreate your first kiss."],
+["Eye Contact","Hold intense eye contact for 60 seconds without speaking."],
+["The Kiss Trail","Give five slow kisses in places your partner chooses and agrees to."],
+["The Whisper","Whisper three things you find irresistible about your partner."],
+["The Lap Dance","Give your partner a playful one-minute lap dance."],
+["The Private Model","Strike three confident poses for a private photoshoot."],
+["The Outfit Director","Let your partner choose an outfit from options you have approved."],
+["The Slow Dance","Dance closely together for one full song."],
+["Neck and Shoulder","Give a two-minute neck and shoulder massage."],
+["The Seductive Look","Hold your most seductive expression for 30 seconds."],
+["The Romantic Scene","Recreate a dramatic romantic movie moment."],
+["The Fashion Show","Model three different looks for your partner."],
+["The Fragrance","Choose a fragrance together and apply it for your partner."],
+["The Close Embrace","Share a close embrace for two minutes, if comfortable."],
+["The Surprise Kiss","Offer your partner a surprise kiss after checking they welcome it."],
+["The Private Performance","Give your partner a 90-second dance or performance of your choice."],
+["The Hand Massage","Give your partner a slow two-minute hand massage."],
+["The Shirt Reveal","Remove one agreed outer clothing layer with a dramatic reveal."],
+["The Seductive Walk","Give your partner a confident runway walk."],
+["The Mirror Pose","Strike a sexy pose together in front of a mirror."],
+["The Three Kisses","Exchange three different kinds of kisses."],
+["The Blindfold","With consent, try a two-minute blindfolded sequence of gentle, agreed touches."],
+["Partner's Choice","Let your partner choose a sensual activity from a list you both approve."],
+["The Slow Reveal","The wearer chooses one clothing item to remove theatrically, if desired."],
+["The Private Director","Let your partner direct a five-pose private photoshoot."],
+["The Roleplay","Pretend you have just met at a bar and flirt for two minutes."],
+["The Kiss Challenge","Exchange ten different kinds of kisses."],
+["The Dance Switch","Dance together for two minutes and swap who leads halfway through."],
+["The Back Massage","Give a relaxing three-minute back massage."],
+["The Seductive Outfit","Let your partner style you in an outfit you approve."],
+["The Close Whisper","Whisper a tempting invitation to your partner."],
+["The Confidence Challenge","Give your most confident, seductive pose."],
+["The Pampering","Spend three minutes pampering your partner in a way they choose."],
+["The Striptease Teaser","Perform a short striptease, removing only pre-approved clothing layers."],
+["The Kiss and Dance","Combine a slow dance with a long, mutually welcomed kiss."],
+["The Touch Challenge","Offer a two-minute sensual experience using only mutually agreed areas."],
+["The Ultimate Hot Dare","Choose one unused HOT challenge that you both want to try."]
+];
+const spicy = [
+["The First Fall","Remove one clothing item of your choice with a dramatic reveal, if you both agree."],
+["The Private Striptease","Give a two-minute striptease within mutually agreed clothing boundaries."],
+["The Director's Choice","Your partner directs a private photoshoot with five poses you approve."],
+["The Blindfolded Mystery","Try a two-minute blindfolded sensory experience using agreed touches."],
+["The Slow Undressing","Remove up to two pre-approved clothing layers, one at a time."],
+["The Bedroom Runway","Model a bold outfit and reveal your chosen final look."],
+["The Intimate Massage","Give a three-minute sensual massage using mutually agreed areas."],
+["The Lap Dance Deluxe","Give your partner a two-minute lap dance."],
+["The Clothing Roulette","Your partner chooses an item from a removal list you approved in advance."],
+["The Mirror Challenge","Perform three seductive poses in front of a mirror."],
+["The Sensory Countdown","Exchange five slow kisses, each one lasting longer than the previous."],
+["The Role Reversal","Switch who leads a three-minute romantic roleplay."],
+["The Touch Trail","Trace gentle patterns on mutually agreed areas for two minutes."],
+["The Outfit Transformation","Let your partner create a new look using clothes and accessories you approve."],
+["The Seductive Countdown","Give a two-minute dance that gradually builds in intensity."],
+["The Private Show","Give your partner a three-minute private performance of your choice."],
+["The Blindfolded Kiss","With consent, exchange five gentle kisses in agreed locations while one partner's eyes are covered."],
+["The Commanding Director","Your partner gives three playful physical instructions; accept or adjust each one freely."],
+["The Full-Body Pampering","Give a five-minute massage limited to mutually agreed areas."],
+["The Two-Layer Reveal","Choose up to two clothing layers to remove during a private runway performance."],
+["The Fantasy Entrance","Enter as a secret admirer and perform a dramatic seduction scene."],
+["The Dance Challenge","Dance for three minutes while your partner directs the moves."],
+["The Kiss Roulette","Take turns choosing five comfortable places for a kiss."],
+["The Private Fashion Campaign","Create a five-photo themed shoot with changing poses or outfits."],
+["The Mystery Touch","With eyes closed, identify three safe, agreed sensory experiences."],
+["The Five-Minute Escape","Create a private roleplay scene and stay in character for five minutes."],
+["The Partner's Fantasy","Perform one mutually approved physical fantasy challenge."],
+["The Sensual Switch","Take turns giving and receiving a two-minute massage."],
+["The Final Outfit","Create your boldest comfortable outfit and model it."],
+["The Bedroom Director","Your partner directs a pose, dance and kiss sequence, with each step agreed."],
+["The Slow Reveal Photoshoot","Create a private photo series documenting an outfit transformation you both approve."],
+["The Surprise Performance","Give a three-minute dance, striptease or sensual performance of your choice."],
+["The Double Dare","Choose one agreed clothing challenge and one sensual physical challenge."],
+["The Partner's Command","Your partner chooses two approved challenges: one performance and one physical."],
+["The Ultimate Runway","Create a three-stage fashion show, ending in a look you choose."],
+["The Sensory Mystery Box","Your partner prepares three safe sensory surprises for you to identify."],
+["The No-Hands Dance","Dance together for two minutes without using hands to guide each other."],
+["The Wildcard","Choose any unused SPICY card and complete it together, if both agree."],
+["The Double Performance","Each partner performs one surprise challenge for the other."],
+["The Final Temptation","Each partner chooses one mutually approved final physical challenge."]
+];
+let pools={HOT:[],SPICY:[],HONESTY:[]},roundNo=0,dealCards=[],opened=new Set(),used={HOT:new Set(),SPICY:new Set(),HONESTY:new Set()};
+function enterGame(){document.getElementById('welcome').classList.add('hidden');document.getElementById('contract').classList.remove('hidden')}
+function startGame(){if(!document.getElementById('sig1').value.trim()||!document.getElementById('sig2').value.trim()){alert('Both partners: please enter your names to continue.');return}document.getElementById('contract').classList.add('hidden');document.getElementById('game').classList.remove('hidden');pools={HOT:hot.map((x,i)=>({id:'HT'+(i+1),title:x[0],text:x[1],cat:'HOT'})),SPICY:spicy.map((x,i)=>({id:'S'+(i+1),title:x[0],text:x[1],cat:'SPICY'})),HONESTY:honesty.map((x,i)=>({id:'H'+(i+1),title:x[0],text:x[1],cat:'HONESTY'}))};deal()}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function deal(){let need={HOT:3,SPICY:3,HONESTY:1},next=[];for(let c of Object.keys(need)){let available=pools[c].filter(x=>!used[c].has(x.id));if(available.length<need[c]){alert('The '+c+' deck needs a reshuffle to deal the exact 3 / 3 / 1 combination. Reshuffling all used cards.');used={HOT:new Set(),SPICY:new Set(),HONESTY:new Set()};available=pools[c]}next.push(...shuffle([...available]).slice(0,need[c]))}dealCards=shuffle(next);opened=new Set();roundNo++;document.getElementById('round').textContent='Round '+roundNo;document.getElementById('again').classList.add('hidden');render()}
+function render(){let el=document.getElementById('deck');el.innerHTML='';dealCards.forEach((c,i)=>{let box=document.createElement('div');box.className='card';let decoy=['HOT','SPICY','HONESTY'][Math.floor(Math.random()*3)];box.innerHTML='<div class="tag">CARD '+(i+1)+'</div><div class="symbol">✦</div><div class="back">'+decoy+'</div><button '+(opened.has(i)?'disabled':'')+' onclick="reveal('+i+')">'+(opened.has(i)?'REVEALED':'REVEAL CARD')+'</button>';el.appendChild(box)});let total=Object.values(used).reduce((n,s)=>n+s.size,0);document.getElementById('remaining').textContent=(100-total)+' cards remaining';document.getElementById('selected').textContent=opened.size+' / 7 revealed'}
+function reveal(i){if(opened.has(i))return;opened.add(i);let c=dealCards[i];used[c.cat].add(c.id);document.getElementById('modalCat').textContent=c.cat;document.getElementById('modalTitle').textContent=c.title;document.getElementById('modalText').textContent=c.text;document.getElementById('modal').classList.remove('hidden');render();if(opened.size===7)document.getElementById('again').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function pauseGame(){closeModal();if(confirm('Pause and leave the game? You can close this page. Consent and comfort come first.'))location.reload()}
+</script>
+</body>
+</html>
